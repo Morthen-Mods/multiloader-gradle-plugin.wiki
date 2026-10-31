@@ -96,8 +96,9 @@ The plugin must be **applied** in the root project, not just added with `apply f
 where the shared `multiloaderSettings { }` extension lives. The loader toolchains are only put on
 the classpath with `apply false`. The plugin applies them to the right subprojects itself.
 
+### `build.gradle.kts`
+
 ```kts
-// build.gradle.kts
 plugins {
     id("net.morthen.gradle.multiloader") version "0.2.0"
 
@@ -139,10 +140,13 @@ multiloaderSettings {
 
 ## Subprojects
 
-Every subproject applies the plugin (without a version) and picks its `loader`:
+Every subproject applies the plugin (without a version) and picks its `loader`.
+
+### `common/build.gradle.kts`
+
+Loader-independent code, compiled against vanilla Minecraft.
 
 ```kts
-// common/build.gradle.kts
 import net.morthen.gradle.multiloader.api.Loader
 
 plugins {
@@ -154,8 +158,11 @@ multiloader {
 }
 ```
 
+### `datagen/build.gradle.kts`
+
+Optional. Generates resources into `common/src/generated`.
+
 ```kts
-// datagen/build.gradle.kts
 import net.morthen.gradle.multiloader.api.Loader
 
 plugins {
@@ -167,8 +174,12 @@ multiloader {
 }
 ```
 
+### `fabric/build.gradle.kts`
+
+`modifierType` is optional. It enables `<mod_id>.classtweaker` or `<mod_id>.accesswidener`
+(see [Access Transformers and Wideners](Access-Transformers-and-Wideners)).
+
 ```kts
-// fabric/build.gradle.kts
 import net.morthen.gradle.multiloader.api.Loader
 import net.morthen.gradle.multiloader.api.ModifierType
 
@@ -182,8 +193,9 @@ multiloader {
 }
 ```
 
+### `neoforge/build.gradle.kts`
+
 ```kts
-// neoforge/build.gradle.kts
 import net.morthen.gradle.multiloader.api.Loader
 
 plugins {
@@ -195,8 +207,11 @@ multiloader {
 }
 ```
 
+### `forge/build.gradle.kts`
+
+`mixins` lists the mixin configs Forge should register.
+
 ```kts
-// forge/build.gradle.kts
 import net.morthen.gradle.multiloader.api.Loader
 
 plugins {
@@ -208,6 +223,8 @@ multiloader {
     mixins = listOf("examplemod.mixins.json", "examplemod.forge.mixins.json")
 }
 ```
+
+### Dependencies
 
 Your own dependencies go into the usual `dependencies { }` block of each subproject.
 
