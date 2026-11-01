@@ -21,9 +21,7 @@ Forge always uses ForgeGradle 7. The plugin itself puts no version limit on Forg
 - **Obfuscation (Fabric):** below 26 the game is obfuscated. Fabric then uses `fabric-loom-remap`
   with official Mojang mappings, adds Fabric Loader and Fabric API as `modImplementation`, and
   [Mod Publishing](Mod-Publishing) uploads the `remapJar` output. From 26.1 on it uses
-  `fabric-loom`, `implementation` and the plain `jar`. Your own mod dependencies below 26
-  currently need a workaround, see
-  [Troubleshooting](Troubleshooting#modimplementation-is-unresolved-fabric-below-minecraft-26).
+  `fabric-loom`, `implementation` and the plain `jar`.
 - **Legacy (1.20.1):** `common` and `datagen` use ModDevGradle Legacy with the MCP version
   `minecraft_version`. Interface injection (`interface.json`) is not applied there. NeoForge
   fails with *NeoForge does not support Minecraft 1.20.1*.
