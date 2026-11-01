@@ -83,8 +83,8 @@ Every subproject gets:
 - Applies ForgeGradle 7 and adds `net.minecraftforge:forge:<minecraft_version>-<forgeVersion>`,
   together with the Forge repositories (Mavenizer, Forge Maven, Minecraft libraries).
 - Applies `accesstransformer.cfg`.
-- Passes the configs from `mixins` to every run as `--mixin.config=<file>` and lists them in the
-  jar manifest.
+- Passes the configs from `mixins` to every run as `--mixin.config=<file>` and writes them to the
+  `MixinConfigs` attribute of the jar manifest.
 - Moves the compiled classes and resources of each source set into
   `build/sourcesSets/<source set>`, so that both end up in one directory.
 - Lets the test mod and game test source sets inherit the `implementation`, `compileOnly` and

@@ -2,8 +2,11 @@
 
 ## Requirements
 
-- **Gradle 9** (the plugin repository builds with Gradle 9.8.1). Gradle itself must run on Java
-  17 or newer.
+- **Gradle 9** (the plugin repository builds with Gradle 9.8.1).
+- **Java for Gradle itself:** the multiloader plugin, ModDevGradle and ForgeGradle need Java 17 or
+  newer. Fabric Loom 1.19.3 is built for **Java 25**, so with a `fabric` project Gradle must run
+  on Java 25. The Java version your mod is compiled with is set separately, see
+  [Minecraft Versions](Minecraft-Versions).
 - **Minecraft 1.20.1 or newer**, release versions only. Snapshots, pre-releases and release
   candidates are rejected.
 - **The loader Gradle plugins** you use, declared in the root project with `apply false`

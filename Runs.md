@@ -84,6 +84,17 @@ register("client") {
 If `loadedMods` is empty, the plugin logs an error and leaves ModDevGradle's default in place,
 which loads every registered mod. Fabric and Forge ignore the setting.
 
+## Added by the plugin
+
+Besides your options, the plugin adds these to the runs:
+
+| Loader   | Added                                                                                   |
+|----------|-----------------------------------------------------------------------------------------|
+| all      | `nogui` for server-side runs, unless `gui = true`                                       |
+| Fabric   | system property `fabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE`        |
+| NeoForge | system property `neoforge.enableGameTest=true` for `gameTestServer()` runs              |
+| Forge    | `--mixin.config=<file>` for every config in the Forge project's `mixins`                |
+
 ## Data generation spec
 
 Data runs (`clientData { }` / `serverData { }`) take a data generation spec. The mod to generate
