@@ -64,7 +64,9 @@ Every subproject gets:
 - Applies Fabric Loom: `fabric-loom-remap` with official Mojang mappings below Minecraft 26,
   `fabric-loom` from 26.1 on.
 - Adds `minecraft`, `fabric-loader` and `fabric-api` (as `modImplementation` on obfuscated
-  versions, `implementation` otherwise).
+  versions, `implementation` otherwise). Your own `modImplementation` dependencies currently need
+  a workaround, see
+  [Troubleshooting](Troubleshooting#modimplementation-is-unresolved-fabric-below-minecraft-26).
 - Registers the mod, the test mod and the game test mod in Loom's `mods { }`.
 - Applies the access widener or class tweaker set by `modifierType`.
 - Sets `fabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE` on all runs.
