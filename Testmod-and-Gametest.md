@@ -62,8 +62,9 @@ On Forge the plugin does a bit more:
 - The test mod and game test source sets inherit the `implementation`, `compileOnly` and
   `runtimeOnly` dependencies of `main`.
 - With `withGametest()`, the game test server needs its test data before it starts. The plugin
-  registers a data run for the game test mod (`runGametestData`, `--mod <game test mod id> --all`)
-  that writes to `build/generated/gametestData`, copies the result into the game test resources
+  registers a data run for the game test mod (`runGametestData`, `--mod <game test mod id> --all`,
+  plus `--mixin.config=<file>` for every config in `mixins`) that writes to
+  `build/generated/gametestData`, copies the result into the game test resources
   (`copyGametestGeneratedData`) and makes `runGametestGameTestServer` depend on it. So
   `./gradlew :forge:runGametestGameTestServer` generates the data and starts the server in one go.
 
