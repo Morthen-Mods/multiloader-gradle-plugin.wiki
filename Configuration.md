@@ -60,7 +60,7 @@ multiloaderSettings {
 |----------------|----------------|--------------|-----------------------------------------------------------------------------|
 | `loader`       | `Loader`       | **required** | `Loader.COMMON`, `Loader.DATAGEN`, `Loader.FABRIC`, `Loader.FORGE` or `Loader.NEOFORGE`. |
 | `modifierType` | `ModifierType` | not set      | **Fabric only.** `ModifierType.CLASS_TWEAKER` (`<mod_id>.classtweaker`) or `ModifierType.ACCESS_WIDENER` (`<mod_id>.accesswidener`). |
-| `mixins`       | `List<String>` | empty        | **Forge only, currently without effect.** The property exists, but the plugin does not read it yet. |
+| `mixins`       | `List<String>` | empty        | **Forge only.** Mixin config files. They are passed to every Forge run as `--mixin.config=<file>` and listed in the jar manifest. |
 
 The subproject settings are read after the subproject's build script has been evaluated, so the
 `multiloader { }` block can be anywhere in the script.

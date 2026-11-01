@@ -28,7 +28,7 @@ Additional tasks:
 
 | Task                                 | Project   | What it does |
 |--------------------------------------|-----------|--------------|
-| `runData`                            | `datagen` | Generates data into `common/src/generated` (IDE: *Common Datagen*) |
+| `runData`                            | `datagen` | Generates data into `common/src/generated` (IDE: *Datagen Common Data*) |
 | `runGametestData`                    | `forge`   | Generates the game test mod's data, run before the game test server |
 | `copyGametestGeneratedData`          | `forge`   | Copies that data into the game test resources |
 
@@ -44,6 +44,6 @@ Additional tasks:
 
 ## IDE
 
-IntelliJ IDEA gets one Gradle run configuration per run, named `<Project> <display name>`, plus
-*Common Datagen* for the `datagen` project. They appear after a Gradle sync and simply call the
+IntelliJ IDEA gets one Gradle run configuration per run, named `<Project> <display name>`, e.g.
+*Fabric Client* or *Datagen Common Data*. They appear after a Gradle sync and simply call the
 tasks above.

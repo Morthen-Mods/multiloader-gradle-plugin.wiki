@@ -25,9 +25,7 @@ Forge always uses ForgeGradle 7. The plugin itself puts no version limit on Forg
 - **Legacy (1.20.1):** `common` and `datagen` use ModDevGradle Legacy with the MCP version
   `minecraft_version`. Interface injection (`interface.json`) is not applied there. NeoForge
   fails with *NeoForge does not support Minecraft 1.20.1*.
-- **Data runs (NeoForge):** from 1.21.4 on, `clientData { }` and `serverData { }` become the
-  split `clientData`/`serverData` runs, before that a single `data` run. The plugin does this
-  for you (see [Runs](Runs)).
-- **`datagen` project:** its `data` run uses the `clientData` run type, which ModDevGradle
-  provides from 1.21.4 on. On older versions `runData` fails (see
-  [Project Types](Project-Types#loaderdatagen)).
+- **Data runs (NeoForge and `datagen`):** from 1.21.4 on, `clientData { }` and `serverData { }`
+  become the split `clientData`/`serverData` runs, before that a single `data` run. The same
+  applies to the `data` run of the `datagen` project. The plugin does this for you (see
+  [Runs](Runs)).

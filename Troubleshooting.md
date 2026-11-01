@@ -15,7 +15,6 @@ The messages the plugin itself produces, and what to do about them.
 | `NeoForge does not support Minecraft 1.20.1` | A `neoforge` project on Minecraft 1.20.1. Remove it or use Forge. |
 | `Loader blocks can't be nested: <a> { } inside <b> { }` | In `withModPublish { dependencies { } }`, a loader block is inside another one. |
 | `Run name '<name>' is invalid! It must match [a-zA-Z][\w-]*` | From ModDevGradle: the run name contains characters NeoForge doesn't accept. |
-| `Trying to prepare unknown run: clientData. …` | From ModDevGradle: the `datagen` project's `runData` on a Minecraft version below 1.21.4, see [Project Types](Project-Types#loaderdatagen). |
 
 Gradle also fails when a required value has no value, with a message saying the property *has no
 value available*. Typical causes:
@@ -45,5 +44,5 @@ These are logged as errors, but the build continues:
   [Metadata Placeholders](Metadata-Placeholders#patterns).
 - **Access transformer from the loader project ignored:** a file with the same name in `common`
   wins, see [Access Transformers and Wideners](Access-Transformers-and-Wideners#lookup).
-- **`mixins` in a Forge project has no effect:** the property exists, but the plugin doesn't read
-  it yet.
+- **Mixins not applied on Forge:** list the mixin configs in `mixins` of the Forge project's
+  `multiloader { }` block, see [Configuration](Configuration).

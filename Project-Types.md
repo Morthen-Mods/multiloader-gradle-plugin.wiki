@@ -83,6 +83,8 @@ Every subproject gets:
 - Applies ForgeGradle 7 and adds `net.minecraftforge:forge:<minecraft_version>-<forgeVersion>`,
   together with the Forge repositories (Mavenizer, Forge Maven, Minecraft libraries).
 - Applies `accesstransformer.cfg`.
+- Passes the configs from `mixins` to every run as `--mixin.config=<file>` and lists them in the
+  jar manifest.
 - Moves the compiled classes and resources of each source set into
   `build/sourcesSets/<source set>`, so that both end up in one directory.
 - Lets the test mod and game test source sets inherit the `implementation`, `compileOnly` and
@@ -95,13 +97,13 @@ Every subproject gets:
 
 - Applies ModDevGradle with `neoforgeVersion` (on 1.20.1: ModDevGradle Legacy with MCP) and the
   access transformer and interface injection files (interface injection not on 1.20.1).
-- Registers a `data` run (task `runData`, IDE configuration **Common Datagen**) for your `mod_id`.
-  It writes to `common/src/generated` and reads existing resources from
+- Registers your `mod_id` as a mod with ModDevGradle.
+- Registers a `data` run (task `runData`, IDE configuration **Datagen Common Data**) that loads
+  your mod. It writes to `common/src/generated` and reads existing resources from
   `common/src/main/resources`. The output is shared by all loaders. The run directory is
   `datagen/runs/data` (or `common/runs/data` with `commonRunDirectory`).
+- The `data` run is built with the same run DSL as your own runs and handled like a NeoForge
+  `clientData { }` run: it uses the `clientData` run type from Minecraft 1.21.4 on and `data`
+  before (see [Runs](Runs#run-types)).
 - The runs from `multiloaderSettings { runs { } }` are **not** created here.
 - Is neither published to Maven nor uploaded to CurseForge or Modrinth.
-
-> **Note:** The `data` run uses ModDevGradle's `clientData` run type. ModDevGradle provides it
-> from Minecraft 1.21.4 on. On older versions `runData` fails with
-> `Trying to prepare unknown run: clientData`.

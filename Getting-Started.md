@@ -227,6 +227,9 @@ multiloader {
 
 ### `forge/build.gradle.kts`
 
+`mixins` lists the mixin configs Forge should load. Fabric and NeoForge read them from their
+metadata files instead.
+
 ```kts
 import net.morthen.gradle.multiloader.api.Loader
 
@@ -236,6 +239,7 @@ plugins {
 
 multiloader {
     loader = Loader.FORGE
+    mixins = listOf("examplemod.mixins.json", "examplemod.forge.mixins.json")
 }
 ```
 
