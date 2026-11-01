@@ -11,6 +11,10 @@
 - [Metadata Placeholders](Metadata-Placeholders)
 - [Access Transformers and Wideners](Access-Transformers-and-Wideners)
 - [Maven Publishing](Maven-Publishing)
+- [Mod Publishing](Mod-Publishing)
 
 **Reference**
 - [Minecraft Versions](Minecraft-Versions)
+- [Properties and Environment](Properties-and-Environment)
+- [Tasks](Tasks)
+- [Troubleshooting](Troubleshooting)

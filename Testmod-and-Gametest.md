@@ -3,12 +3,13 @@
 `withTestmod()` and `withGametest()` add an extra source set to **every** subproject. The source
 set:
 
-- has access to the `main` source set,
+- has access to the `main` source set (its output and classpaths),
 - is registered as its own mod with Fabric and NeoForge,
 - is **not** published (see [Maven Publishing](Maven-Publishing)).
 
 Code shared between loaders goes into `common/src/testmod/…` or `common/src/gametest/…`.
-Loader-specific code goes into `<loader>/src/testmod/…` or `<loader>/src/gametest/…`.
+Loader-specific code goes into `<loader>/src/testmod/…` or `<loader>/src/gametest/…`. The loader
+projects compile the shared code together with their own, just like for `main`.
 
 ## Configuration
 
@@ -30,17 +31,41 @@ multiloaderSettings {
 }
 ```
 
+- `clientRun` and `serverRun` only affect `withTestmod`. `withGametest` always creates its game
+  test server run.
+- The default mod ids are built from `modId` when the helper is called. If you set `modId` in
+  `multiloaderSettings { }`, do it before calling the helpers.
+
 ## Overview
 
 | Helper           | Source set | Mod id              | Runs                                                        |
 |------------------|------------|---------------------|-------------------------------------------------------------|
-| `withTestmod()`  | `testmod`  | `<mod_id>_testmod`  | `testmodClient`, `testmodServer` (main mod + test mod)      |
-| `withGametest()` | `gametest` | `<mod_id>_gametest` | `gameTests`, a game test server in `runs/server` (main mod + game test mod) |
+| `withTestmod()`  | `testmod`  | `<mod_id>_testmod`  | `testmodClient` (*Testmod Client*), `testmodServer` (*Testmod Server*), both loading the main mod and the test mod |
+| `withGametest()` | `gametest` | `<mod_id>_gametest` | `gameTests` (*Gametest Server*), a game test server in `runs/server`, loading the main mod and the game test mod |
 
-The runs are normal runs and show up in the IDE like all others (see [Runs](Runs)).
+The run names use the source set name, e.g. `mytestsClient` for `sourceSet = "mytests"`. The runs
+are normal runs and show up in the IDE like all others (see [Runs](Runs)).
+
+| Run             | Fabric                      | NeoForge                    | Forge                                 |
+|-----------------|-----------------------------|-----------------------------|---------------------------------------|
+| `testmodClient` | `:fabric:runTestmodClient`  | `:neoforge:runTestmodClient`| `:forge:runTestmodClient`             |
+| `testmodServer` | `:fabric:runTestmodServer`  | `:neoforge:runTestmodServer`| `:forge:runTestmodServer`             |
+| `gameTests`     | `:fabric:runGameTests`      | `:neoforge:runGameTests`    | `:forge:runGametestGameTestServer`    |
 
 The test mod and game test mod still need their own loader metadata (`fabric.mod.json`,
 `neoforge.mods.toml`, `mods.toml`) in their source set's resources.
+
+## Forge
+
+On Forge the plugin does a bit more:
+
+- The test mod and game test source sets inherit the `implementation`, `compileOnly` and
+  `runtimeOnly` dependencies of `main`.
+- With `withGametest()`, the game test server needs its test data before it starts. The plugin
+  registers a data run for the game test mod (`runGametestData`, `--mod <game test mod id> --all`)
+  that writes to `build/generated/gametestData`, copies the result into the game test resources
+  (`copyGametestGeneratedData`) and makes `runGametestGameTestServer` depend on it. So
+  `./gradlew :forge:runGametestGameTestServer` generates the data and starts the server in one go.
 
 ## Example layout
 
@@ -61,4 +86,8 @@ neoforge/src/
 ├── main/
 ├── testmod/resources/META-INF/neoforge.mods.toml
 └── gametest/resources/META-INF/neoforge.mods.toml
+forge/src/
+├── main/
+├── testmod/resources/META-INF/mods.toml
+└── gametest/resources/META-INF/mods.toml
 ```

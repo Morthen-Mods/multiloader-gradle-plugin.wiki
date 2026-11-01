@@ -17,6 +17,21 @@ multiloaderSettings {
 }
 ```
 
+The map is optional. `applyMetadataReplacements(listOf("fabric.mod.json"))` uses only the
+built-in placeholders.
+
+## Patterns
+
+The patterns are Gradle's Ant-style patterns, matched against the path inside the resource
+directory:
+
+| Pattern                | Matches                                                   |
+|------------------------|-----------------------------------------------------------|
+| `fabric.mod.json`      | only `fabric.mod.json` at the resource root               |
+| `*.mixins.json`        | every `*.mixins.json` at the resource root                |
+| `META-INF/mods.toml`   | only `META-INF/mods.toml`                                 |
+| `**/*.json`            | every JSON file in any directory                          |
+
 ## Built-in placeholders
 
 These placeholders are always available:
@@ -32,16 +47,24 @@ These placeholders are always available:
 | `${mod_license}`       | `modLicense`                                       |
 | `${mod_description}`   | `modDescription`                                   |
 
+Because they are read for every `processResources` task, `mod_id`, `mod_name`, `mod_author`,
+`mod_license` and `mod_description` must always be set.
+
 ## Custom placeholders
 
 The keys in the map are free to choose. Values can be plain values or Gradle providers such as
-`fabricLoaderVersion`.
+`fabricLoaderVersion`. Custom keys with the same name as a built-in placeholder replace it for the
+files of that call.
 
 ## Escaping
 
-- In `.json` and `.mcmeta` files, backslashes in the values are escaped.
-- The expansion uses Gradle's `expand`, so any other literal `$` in a matched file has to be
-  escaped as `\$`.
+The expansion uses Gradle's `expand`, which is based on Groovy's template engine.
+
+- Any literal `$` in a matched file that is not a placeholder has to be escaped as `\$`.
+- For patterns ending in `json` or `mcmeta`, escape sequences already in the file (`\n`, `\"`,
+  `\\`, …) are kept as they are, so JSON strings stay valid.
+- In all other files, Groovy turns escape sequences into the characters they stand for, e.g.
+  `\n` becomes a line break.
 
 ## Example: `fabric.mod.json`
 

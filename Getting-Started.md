@@ -18,6 +18,10 @@
 `net.neoforged.moddev.legacyforge` and `net.fabricmc.fabric-loom-remap` come from the same
 artifacts as the plugins above, so you don't declare them separately.
 
+The [mod-publish-plugin](https://github.com/modmuss50/mod-publish-plugin) (`2.2.1`) used for
+[Mod Publishing](Mod-Publishing) and IntelliJ's `idea-ext` plugin are dependencies of the
+multiloader plugin. You don't declare them.
+
 ## Project layout
 
 A typical project looks like this. Only `common` and at least one loader project are needed.
@@ -27,6 +31,7 @@ example-mod/
 ├── settings.gradle.kts
 ├── build.gradle.kts        ← applies the plugin, holds multiloaderSettings { }
 ├── gradle.properties       ← mod info and loader versions
+├── CHANGELOG.md            ← optional, used as changelog by Mod Publishing
 ├── common/                 ← loader-independent code, compiled against vanilla
 ├── datagen/                ← optional, generates resources into common/src/generated
 ├── fabric/
@@ -64,6 +69,7 @@ include("common", "datagen", "fabric", "forge", "neoforge")
 ## `gradle.properties`
 
 All mod and loader settings are read from here by default. Only list the loader versions you use.
+[Properties and Environment](Properties-and-Environment) lists every property and who reads it.
 
 ```properties
 group=com.example
@@ -80,11 +86,19 @@ mod_license=MIT
 mod_description=An example mod.
 
 # Loader versions
+# common
 neoform=26.1.2-1
+# neoforge and datagen
 neoforge=26.1.2.71
+# forge
 forge=64.1.0
+# fabric
 fabric_loader=0.19.3
 fabric_api=0.155.2+26.1.2
+
+# Optional: CurseForge / Modrinth projects, see "Mod Publishing"
+#curseforge_id=123456
+#modrinth_id=AbCdEfGh
 ```
 
 > **Important:** `minecraft_version` must be set in `gradle.properties`. The plugin checks it as
@@ -138,6 +152,9 @@ multiloaderSettings {
 }
 ```
 
+To upload releases to CurseForge and Modrinth, add a `withModPublish { }` block, see
+[Mod Publishing](Mod-Publishing).
+
 ## Subprojects
 
 Every subproject applies the plugin (without a version) and picks its `loader`.
@@ -160,7 +177,8 @@ multiloader {
 
 ### `datagen/build.gradle.kts`
 
-Optional. Generates resources into `common/src/generated`.
+Optional. Generates resources into `common/src/generated`
+(see [Project Types](Project-Types#loaderdatagen)).
 
 ```kts
 import net.morthen.gradle.multiloader.api.Loader
@@ -209,8 +227,6 @@ multiloader {
 
 ### `forge/build.gradle.kts`
 
-`mixins` lists the mixin configs Forge should register.
-
 ```kts
 import net.morthen.gradle.multiloader.api.Loader
 
@@ -220,13 +236,26 @@ plugins {
 
 multiloader {
     loader = Loader.FORGE
-    mixins = listOf("examplemod.mixins.json", "examplemod.forge.mixins.json")
 }
 ```
 
 ### Dependencies
 
-Your own dependencies go into the usual `dependencies { }` block of each subproject.
+Your own dependencies go into the usual `dependencies { }` block of each subproject. The plugin
+already adds the repositories for CurseForge (`curse.maven`) and Modrinth (`maven.modrinth`),
+see [Project Types](Project-Types#all-subprojects).
+
+## First steps
+
+```sh
+./gradlew :fabric:runClient       # start the Fabric client
+./gradlew :datagen:runData        # generate data into common/src/generated
+./gradlew build                   # build all jars
+./gradlew publishToMavenLocal     # publish to ~/.m2
+```
+
+After a Gradle sync, IntelliJ IDEA shows a run configuration for every run, e.g. `Fabric Client`
+or `Neoforge Server`. [Tasks](Tasks) lists all tasks.
 
 **Next:** [Configuration](Configuration) lists every setting, [Project Types](Project-Types)
 explains what the plugin sets up in each subproject.
