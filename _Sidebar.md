@@ -6,6 +6,7 @@
 - [Project Types](Project-Types)
 
 **Features**
+- [Dependencies](Dependencies)
 - [Runs](Runs)
 - [Testmod and Gametest](Testmod-and-Gametest)
 - [Metadata Placeholders](Metadata-Placeholders)

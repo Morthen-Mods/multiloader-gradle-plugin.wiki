@@ -26,6 +26,9 @@ Every subproject gets:
 - the `io.github.mcgradleconventions.loader` attribute (value: the loader, e.g. `fabric`) on its
   outgoing variants and its classpaths, so that dependencies resolve to the matching loader
   artifact,
+- the `multiApi`, `multiImplementation`, `multiCompileOnly`, `multiCompileOnlyApi` and
+  `multiRuntimeOnly` dependency configurations, connected to the plain or the `mod*`
+  configurations of the loader toolchain (see [Dependencies](Dependencies)),
 - the test mod and game test source sets, if enabled (see [Testmod and Gametest](Testmod-and-Gametest)),
 - [metadata placeholders](Metadata-Placeholders) in all `processResources` tasks.
 

@@ -248,9 +248,18 @@ multiloader {
 
 ### Dependencies
 
-Your own dependencies go into the usual `dependencies { }` block of each subproject. The plugin
-already adds the repositories for CurseForge (`curse.maven`) and Modrinth (`maven.modrinth`),
-see [Project Types](Project-Types#all-subprojects).
+Your own dependencies go into the `dependencies { }` block of each subproject. For mod
+dependencies use the plugin's `multi*` configurations. They end up in `modImplementation` & co.
+where Loom or ModDevGradle Legacy has to remap them, and in the plain configurations otherwise:
+
+```kts
+dependencies {
+    multiImplementation("com.terraformersmc:modmenu:11.0.5")
+}
+```
+
+The plugin already adds the repositories for CurseForge (`curse.maven`) and Modrinth
+(`maven.modrinth`). [Dependencies](Dependencies) has all buckets and where they go.
 
 ## First steps
 

@@ -23,6 +23,7 @@ source sets, metadata placeholders, Maven publishing and uploads to CurseForge a
 
 | Page                                                                 | Content                                                                    |
 |----------------------------------------------------------------------|----------------------------------------------------------------------------|
+| [Dependencies](Dependencies)                                         | The `multi*` dependency configurations and where they end up per loader    |
 | [Runs](Runs)                                                         | The shared run DSL, run types, run options and the Gradle tasks it creates |
 | [Testmod and Gametest](Testmod-and-Gametest)                         | Extra source sets for a test mod and game tests                            |
 | [Metadata Placeholders](Metadata-Placeholders)                       | `${mod_id}`, `${version}` & co. in `fabric.mod.json`, `mods.toml`, …       |
